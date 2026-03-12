@@ -1,13 +1,36 @@
 package com.bridgeLabz.AddressBookApp.service;
 
+import com.bridgeLabz.AddressBookApp.dto.ContactDTO;
+import com.bridgeLabz.AddressBookApp.entity.Contact;
 import com.bridgeLabz.AddressBookApp.repository.AddressBookRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class AddressBookService
 {
 
-    private AddressBookRepository repository=new AddressBookRepository();
+    @Autowired
+    private AddressBookRepository repository;
+
+    public Contact addContact(ContactDTO contactDTO)
+    {
+
+        Contact contact=new Contact(
+                contactDTO.getFirstName(),
+                contactDTO.getLastName(),
+                contactDTO.getAddress(),
+                contactDTO.getCity(),
+                contactDTO.getState(),
+                contactDTO.getZip(),
+                contactDTO.getPhoneNumber(),
+                contactDTO.getEmail()
+        );
+
+        repository.save(contact);
+
+        return contact;
+    }
 
     public String welcomeMessage()
     {

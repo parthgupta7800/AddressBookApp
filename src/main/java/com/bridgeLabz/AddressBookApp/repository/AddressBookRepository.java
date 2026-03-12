@@ -1,9 +1,11 @@
 package com.bridgeLabz.AddressBookApp.repository;
 
 import com.bridgeLabz.AddressBookApp.entity.Contact;
+import org.springframework.stereotype.Repository;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class AddressBookRepository
 {
 

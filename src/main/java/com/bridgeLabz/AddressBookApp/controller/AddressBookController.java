@@ -1,21 +1,23 @@
 package com.bridgeLabz.AddressBookApp.controller;
 
+import com.bridgeLabz.AddressBookApp.dto.ContactDTO;
+import com.bridgeLabz.AddressBookApp.entity.Contact;
 import com.bridgeLabz.AddressBookApp.service.AddressBookService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequestMapping("/contact")
 public class AddressBookController
 {
 
     @Autowired
     private AddressBookService addressBookService;
 
-    @GetMapping("/")
-    public String welcome()
+    @PostMapping
+    public Contact addContact(@RequestBody ContactDTO contactDTO)
     {
-        return addressBookService.welcomeMessage();
+        return addressBookService.addContact(contactDTO);
     }
 
 }
