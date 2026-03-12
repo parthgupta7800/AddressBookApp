@@ -2,6 +2,7 @@ package com.bridgeLabz.AddressBookApp.repository;
 
 import com.bridgeLabz.AddressBookApp.entity.Contact;
 import org.springframework.stereotype.Repository;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,6 +32,19 @@ public class AddressBookRepository
             }
         }
         return null;
+    }
+
+    public boolean deleteByFirstName(String firstName)
+    {
+        Contact contact=findByFirstName(firstName);
+
+        if(contact!=null)
+        {
+            contactList.remove(contact);
+            return true;
+        }
+
+        return false;
     }
 
 }

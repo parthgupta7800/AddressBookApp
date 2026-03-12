@@ -50,6 +50,20 @@ public class AddressBookService
 
         return contact;
     }
+    
+    public String deleteContact(String firstName)
+    {
+        boolean deleted=repository.deleteByFirstName(firstName);
+
+        if(deleted)
+        {
+            return "Contact deleted successfully";
+        }
+        else
+        {
+            return "Contact not found";
+        }
+    }
 
     public String welcomeMessage()
     {

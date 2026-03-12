@@ -26,5 +26,11 @@ public class AddressBookController
     {
         return addressBookService.updateContact(firstName,contactDTO);
     }
+    
+    @DeleteMapping("/{firstName}")
+    public String deleteContact(@PathVariable String firstName)
+    {
+        return addressBookService.deleteContact(firstName);
+    }
 
 }
