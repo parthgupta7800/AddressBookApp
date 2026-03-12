@@ -20,4 +20,11 @@ public class AddressBookController
         return addressBookService.addContact(contactDTO);
     }
 
+    @PutMapping("/{firstName}")
+    public Contact updateContact(@PathVariable String firstName,
+                                 @RequestBody ContactDTO contactDTO)
+    {
+        return addressBookService.updateContact(firstName,contactDTO);
+    }
+
 }

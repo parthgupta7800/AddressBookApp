@@ -21,4 +21,16 @@ public class AddressBookRepository
         return contactList;
     }
 
+    public Contact findByFirstName(String firstName)
+    {
+        for(Contact contact:contactList)
+        {
+            if(contact.getFirstName().equalsIgnoreCase(firstName))
+            {
+                return contact;
+            }
+        }
+        return null;
+    }
+
 }

@@ -31,6 +31,25 @@ public class AddressBookService
 
         return contact;
     }
+    
+    public Contact updateContact(String firstName,ContactDTO contactDTO)
+    {
+
+        Contact contact=repository.findByFirstName(firstName);
+
+        if(contact!=null)
+        {
+            contact.setLastName(contactDTO.getLastName());
+            contact.setAddress(contactDTO.getAddress());
+            contact.setCity(contactDTO.getCity());
+            contact.setState(contactDTO.getState());
+            contact.setZip(contactDTO.getZip());
+            contact.setPhoneNumber(contactDTO.getPhoneNumber());
+            contact.setEmail(contactDTO.getEmail());
+        }
+
+        return contact;
+    }
 
     public String welcomeMessage()
     {
